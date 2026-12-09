@@ -1,0 +1,17 @@
+import path from "node:path";
+import puppeteer from "puppeteer-core";
+const BASE=process.env.BOARD_URL||"http://127.0.0.1:5174", EDGE="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const b=await puppeteer.launch({executablePath:EDGE,headless:true,args:["--no-sandbox"]});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+await p.goto(`${BASE}/#/login`,{waitUntil:"networkidle0"}); await p.screenshot({path:"docs/screenshots/board/mobile-login.png"});
+const ins=await p.$$("input"); await ins[0].type("admin"); await ins[1].type("Admin@123");
+await p.evaluate(()=>[...document.querySelectorAll("button")].find(x=>/登录/.test(x.textContent||""))?.click());
+await wait(2200);
+await p.screenshot({path:"docs/screenshots/board/mobile-dashboard.png"});
+const t=await p.evaluate(()=>document.body.innerText);
+console.log("mobile-dashboard:", t.includes("数据驾驶舱")||t.includes("计划全景") ? "OK":"FAIL");
+await p.goto(`${BASE}/#/plans`,{waitUntil:"networkidle0"}); await wait(900);
+await p.screenshot({path:"docs/screenshots/board/mobile-plans.png",fullPage:true});
+console.log("mobile-plans:", (await p.evaluate(()=>document.body.innerText)).includes("项目计划") ? "OK":"FAIL");
+await b.close();

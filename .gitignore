@@ -1,0 +1,20 @@
+# 构建与运行产物
+.planmaster
+planmaster.exe
+planmaster
+data/
+tmpdata/
+*.db
+*.db-shm
+*.db-wal
+backups/
+.tmpbuild/
+.npmcache/
+.toolchain/
+.gopath/
+.gocache/
+node_modules/
+web/node_modules/
+web/dist/
+tools_*.ps1
+board/dist/

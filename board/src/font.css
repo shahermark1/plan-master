@@ -1,0 +1,11 @@
+:root {
+  --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-inter);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
